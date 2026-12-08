@@ -4,6 +4,15 @@ All notable changes to **FieldScribe** are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/);
 versioning follows [SemVer](https://semver.org/) (see `VERSIONING.md`).
 
+## [2.10.1] - 2026-12-08
+
+### Fixed
+- **Soil fields checked against the live ENA checklist ERC000022.** All new
+  labels match; three details did not and would have failed ENA validation:
+  - Soil horizon: removed "C horizon" (ENA allows O, A, E, B, R layer, Permafrost).
+  - Slope aspect: no unit (ENA defines none); help text says degrees 0-360.
+  - Total nitrogen content: unit is now µg/L (ENA allows µmol/L or µg/L, not mg/kg).
+
 ## [2.10.0] - 2026-12-08
 
 ### Added

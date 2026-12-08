@@ -916,7 +916,7 @@
 
     <script>
     /* =================== EMBEDDED SCHEMA =================== */
-    const APP_VERSION = "2.10.0";
+    const APP_VERSION = "2.10.1";
 
     // Register the service worker so the app opens offline once loaded online.
     // (Keep the VERSION in sw.js equal to APP_VERSION above on each release.)
@@ -1247,7 +1247,7 @@
     "environment": "Soil",
     "ena_checklist": "GSC MIxS soil",
     "ena_checklist_id": "ERC000022",
-    "source_note": "Fields, labels, units and mandatory flags taken from the live ENA checklist ERC000022. Optional fields are a curated field-relevant subset of the full package; the long tail is intentionally omitted for a usable field form. v2.10.0 adds optional MIxS soil-package terms (current land use, current vegetation, slope gradient/aspect, drainage classification, total organic carbon, total nitrogen content) using MIxS titles; verify labels against ENA ERC000022 on submission.",
+    "source_note": "Fields, labels, units and mandatory flags taken from the live ENA checklist ERC000022. Optional fields are a curated field-relevant subset of the full package; the long tail is intentionally omitted for a usable field form. v2.10.0 adds optional MIxS soil-package terms (current land use, current vegetation, slope gradient/aspect, drainage classification, total organic carbon, total nitrogen content) verified against the live ENA ERC000022 XML on 2026-12-08 (labels, units, controlled values).",
     "output_format": {
       "type": "ENA TSV",
       "layout": [
@@ -1446,7 +1446,6 @@
           "A horizon",
           "E horizon",
           "B horizon",
-          "C horizon",
           "R layer",
           "Permafrost"
         ]
@@ -1509,8 +1508,7 @@
         "requirement": "optional",
         "stage": "onsite",
         "type": "number",
-        "unit": "°",
-        "help": "Direction the slope faces, 0-360 (0 = north)."
+        "help": "Direction the slope faces, in degrees 0-360 (0 = north)."
       },
       {
         "name": "drainage classification",
@@ -1643,7 +1641,7 @@
         "requirement": "optional",
         "stage": "later",
         "type": "number",
-        "unit": "mg/kg",
+        "unit": "µg/L",
         "help": "Lab measurement, if available."
       }
     ],
@@ -5756,7 +5754,7 @@
     const FAIRE_WITH_UNIT = {
         'dissolved oxygen': ['diss_oxygen', 'µmol/kg'],
         'total organic carbon': ['tot_org_carb', 'g/kg'],
-        'total nitrogen content': ['tot_nitro_content', 'mg/kg'],
+        'total nitrogen content': ['tot_nitro_content', 'µg/L'],
         'sample volume or weight for DNA extraction': ['samp_vol_we_dna_ext', 'g']
     };
     /* MIxS fields handled specially or that belong to ENA/project level only. */
