@@ -3,7 +3,7 @@
   "environment": "Soil",
   "ena_checklist": "GSC MIxS soil",
   "ena_checklist_id": "ERC000022",
-  "source_note": "Fields, labels, units and mandatory flags taken from the live ENA checklist ERC000022. Optional fields are a curated field-relevant subset of the full package; the long tail is intentionally omitted for a usable field form.",
+  "source_note": "Fields, labels, units and mandatory flags taken from the live ENA checklist ERC000022. Optional fields are a curated field-relevant subset of the full package; the long tail is intentionally omitted for a usable field form. v2.10.0 adds optional MIxS soil-package terms (current land use, current vegetation, slope gradient/aspect, drainage classification, total organic carbon, total nitrogen content) using MIxS titles; verify labels against ENA ERC000022 on submission.",
   "output_format": {
     "type": "ENA TSV",
     "layout": [
@@ -121,7 +121,7 @@
       "requirement": "recommended",
       "stage": "onsite",
       "type": "text",
-      "help": "Method/protocol used."
+      "help": "Method/protocol used, e.g. 'composite of 5 cores, 0-10 cm, per ISO 18400-205'."
     },
     {
       "name": "amount or size of sample collected",
@@ -195,8 +195,94 @@
       "label": "Soil horizon",
       "requirement": "optional",
       "stage": "onsite",
+      "type": "choice",
+      "help": "Horizon sampled (MIxS soil horizon terms).",
+      "cv": [
+        "O horizon",
+        "A horizon",
+        "E horizon",
+        "B horizon",
+        "C horizon",
+        "R layer",
+        "Permafrost"
+      ]
+    },
+    {
+      "name": "current land use",
+      "label": "Current land use",
+      "requirement": "optional",
+      "stage": "onsite",
+      "type": "choice",
+      "cv": [
+        "conifers (e.g. pine,spruce,fir,cypress)",
+        "hardwoods (e.g. oak,hickory,elm,aspen)",
+        "intermixed hardwood and conifers",
+        "pastureland (grasslands used for livestock grazing)",
+        "meadows (grasses,alfalfa,fescue,bromegrass,timothy)",
+        "hayland",
+        "rangeland",
+        "small grains",
+        "row crops",
+        "vegetable crops",
+        "crop trees (nuts,fruit,christmas trees,nursery trees)",
+        "shrub land (e.g. mesquite,sage-brush,creosote bush,shrub oak,eucalyptus)",
+        "successional shrub land (tree saplings,hazels,sumacs,chokecherry,shrub dogwoods,blackberries)",
+        "marshlands (grass,sedges,rushes)",
+        "swamp (permanent or semi-permanent water body dominated by woody plants)",
+        "tundra (mosses,lichens)",
+        "cities",
+        "farmstead",
+        "industrial areas",
+        "roads/railroads",
+        "mines/quarries",
+        "rock",
+        "sand",
+        "gravel",
+        "permanent snow or ice"
+      ],
+      "help": "Present state of the site (MIxS land-use terms)."
+    },
+    {
+      "name": "current vegetation",
+      "label": "Current vegetation",
+      "requirement": "optional",
+      "stage": "onsite",
       "type": "text",
-      "help": "e.g. O, A, B horizon."
+      "help": "Vegetation at the site, e.g. 'spruce forest with blueberry understorey'."
+    },
+    {
+      "name": "slope gradient",
+      "label": "Slope gradient",
+      "requirement": "optional",
+      "stage": "onsite",
+      "type": "number",
+      "unit": "%",
+      "help": "Steepness of the slope."
+    },
+    {
+      "name": "slope aspect",
+      "label": "Slope aspect",
+      "requirement": "optional",
+      "stage": "onsite",
+      "type": "number",
+      "unit": "°",
+      "help": "Direction the slope faces, 0-360 (0 = north)."
+    },
+    {
+      "name": "drainage classification",
+      "label": "Drainage classification",
+      "requirement": "optional",
+      "stage": "onsite",
+      "type": "choice",
+      "cv": [
+        "excessively drained",
+        "well",
+        "moderately well",
+        "somewhat poorly",
+        "poorly",
+        "very poorly"
+      ],
+      "help": "How quickly water leaves the soil."
     },
     {
       "name": "pH",
@@ -297,6 +383,24 @@
       "stage": "later",
       "type": "text",
       "help": "e.g. Illumina MiSeq."
+    },
+    {
+      "name": "total organic carbon",
+      "label": "Total organic carbon",
+      "requirement": "optional",
+      "stage": "later",
+      "type": "number",
+      "unit": "g/kg",
+      "help": "Lab measurement, if available."
+    },
+    {
+      "name": "total nitrogen content",
+      "label": "Total nitrogen content",
+      "requirement": "optional",
+      "stage": "later",
+      "type": "number",
+      "unit": "mg/kg",
+      "help": "Lab measurement, if available."
     }
   ],
   "envo_suggestions": {

@@ -4,6 +4,46 @@ All notable changes to **FieldScribe** are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/);
 versioning follows [SemVer](https://semver.org/) (see `VERSIONING.md`).
 
+## [2.10.0] - 2026-12-08
+
+### Added
+- **FAIRe (FAIR eDNA) terms on every eDNA sample**, following the FAIRe metadata
+  checklist v1.0.2 (Takahashi et al. 2025, doi:10.1002/edn3.70100). A new
+  "Sample type & controls" section captures sample type (sample / negative
+  control / positive control), negative-control type (site, field, process,
+  extraction, PCR), related control IDs, replicate group, collection time,
+  collector (remembered on the device), storage solution and storage
+  temperature; storage time before extraction sits with the desk/lab fields.
+  Terms the active MIxS checklist already has (e.g. sample storage temperature,
+  collected_by) are not asked twice.
+- **Field blanks as first-class samples.** A negative control saves without an
+  environment of its own: empty ENVO fields are filled with the INSDC missing
+  value `missing: control sample`. Controls get a 🧪 tag in the saved list.
+- **FAIRe sample sheet (Excel) export**: the official `projectMetadata` and
+  `sampleMetadata` sheets, header rows copied verbatim from the FAIRe FULL
+  template (`schema/faire-1.0.2.json`). MIxS values map to FAIRe / Darwin Core
+  terms (samp_name, eventDate with time zone, geo_loc_name, ENVO as
+  `label [ENVO:id]`, decimalLatitude/Longitude, samp_size, depth, elev, ph...);
+  other MIxS fields are appended as extra columns named by their MIxS slot.
+  Project sheet pre-fills recordedBy, project name, assay type, control flags,
+  target gene and primers. CSV fallback offline. The ENA TSV is unchanged.
+- **Soil: optional MIxS soil-package terms** - current land use (MIxS list),
+  current vegetation, slope gradient, slope aspect, drainage classification, and
+  at the bench total organic carbon and total nitrogen content. Soil horizon is
+  now a controlled list. Labels follow MIxS titles; verify against ENA ERC000022
+  on first submission.
+
+### Fixed
+- **Start-up crash once an eDNA sample was saved.** On reload, initialisation
+  ran before the eDNA constants were defined ("Cannot access 'EDNA_ENV_ICONS'
+  before initialization"), which halted the script: the eDNA path stopped
+  working and the scanner buttons lost their handlers. Saved data was never
+  affected. Initialisation now runs after all declarations.
+
+### Changed
+- eDNA path card and credits now name FAIRe alongside ENA / GSC MIxS.
+- Soil collection-method hint points to ISO 18400-205.
+
 ## [2.9.0] - 2026-11-24
 
 ### Added

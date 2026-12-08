@@ -59,6 +59,12 @@ A screenshot is gold if you can.
       does it save, and tell you what is still needed?
 - [ ] Later, open it and add the desk/lab fields; Export the ENA TSV.
 - [ ] Export warns if a sample is still missing required fields.
+- [ ] **Controls:** save a field blank as **Sample type = negative control**
+      (choose "field negative"), then put its ID in **Related control IDs** on a
+      real sample. Both appear in the list; the blank shows a 🧪 tag.
+- [ ] Tap **FAIRe sample sheet (Excel)**. Open it: two sheets
+      (projectMetadata, sampleMetadata); your values sit under the FAIRe terms.
+- [ ] **Soil:** try the new optional fields (land use, slope, drainage, horizon).
 
 ## Import / preload (laptop)
 

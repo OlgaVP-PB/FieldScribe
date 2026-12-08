@@ -119,6 +119,25 @@ add the desk/lab fields (Strain, Scientific name, `tax_id`, Project) later at th
 bench. The save confirmation lists what is still outstanding, and export warns if
 any sample is still missing required fields before it writes the TSV.
 
+**FAIRe (FAIR eDNA).** Every eDNA sample also carries the field-side terms of the
+[FAIRe metadata checklist v1.0.2](https://fair-edna.github.io/) (Takahashi et al.
+2025, doi:10.1002/edn3.70100): sample type (sample / negative control / positive
+control), negative-control type (site, field, process, extraction, PCR), related
+control IDs, replicate group, collection time (with time zone), collector,
+storage solution, storage temperature and storage time. Field blanks are saved as
+ordinary samples marked "negative control"; their empty ENVO fields get the INSDC
+value `missing: control sample`. **FAIRe sample sheet (Excel)** writes the
+official FAIRe `projectMetadata` and `sampleMetadata` sheets (headers copied from
+the FULL template), with MIxS values mapped to FAIRe / Darwin Core terms and any
+remaining MIxS fields appended as extra columns. Lab, PCR, sequencing and
+bioinformatics terms stay blank for the lab to complete. The ENA TSV is unchanged.
+
+**Soil** additionally offers optional MIxS soil-package terms: current land use,
+current vegetation, slope gradient and aspect, drainage classification, soil
+horizon (controlled list), and, at the bench, total organic carbon and total
+nitrogen content. The collection-method hint points to ISO 18400-205 for
+describing the sampling procedure.
+
 ## Keeping your data safe
 
 FieldScribe is backendless by design: your records are stored **on your device**,
