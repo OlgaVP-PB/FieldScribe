@@ -196,7 +196,7 @@
       "requirement": "optional",
       "stage": "onsite",
       "type": "choice",
-      "help": "Horizon sampled (MIxS soil horizon terms).",
+      "help": "Horizon sampled (ENA list). Sampled the C horizon (weathered parent material)? ENA has no term for it - leave this blank and write 'C horizon' in the sample description.",
       "cv": [
         "O horizon",
         "A horizon",

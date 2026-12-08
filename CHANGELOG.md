@@ -4,6 +4,13 @@ All notable changes to **FieldScribe** are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/);
 versioning follows [SemVer](https://semver.org/) (see `VERSIONING.md`).
 
+## [2.10.2] - 2026-12-08
+
+### Changed
+- Soil horizon help text: if you sampled the C horizon (weathered parent
+  material), which ENA's list lacks, leave the field blank and write
+  "C horizon" in the sample description.
+
 ## [2.10.1] - 2026-12-08
 
 ### Fixed
